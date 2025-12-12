@@ -1,0 +1,27 @@
+{
+  "name": "realtime-game-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A fullstack realtime game with Node.js/TypeScript server and React/TypeScript client",
+  "workspaces": ["server", "client", "shared"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "lint": "npm run lint -w server && npm run lint -w client",
+    "clean": "npm run clean -w server && npm run clean -w client && npm run clean -w shared",
+    "type-check": "npm run type-check -w server && npm run type-check -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.1.1",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}
